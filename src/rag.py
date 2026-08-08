@@ -1,5 +1,3 @@
-import os
-
 from dotenv import load_dotenv
 
 from langchain_groq import ChatGroq
@@ -14,11 +12,7 @@ from langchain_classic.chains.retrieval import (
 )
 
 from src.database import get_vector_store
-
-from src.config import (
-    TOP_K,
-    GROQ_MODEL
-)
+from src.config import TOP_K, GROQ_MODEL
 
 
 load_dotenv()
@@ -63,12 +57,13 @@ def get_rag_chain(selected_documents):
     # Prompt
     # =============================
 
-    prompt = ChatPromptTemplate.from_template("""
+    prompt = ChatPromptTemplate.from_template(
+        """
 You are a document-based AI assistant.
 
 Answer ONLY using the provided context.
 
-The user selected these documents:
+Selected documents:
 {selected_documents}
 
 Rules:
@@ -84,7 +79,8 @@ Context:
 
 Question:
 {input}
-""")
+"""
+    )
 
     # =============================
     # Document Chain
