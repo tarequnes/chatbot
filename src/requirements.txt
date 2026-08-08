@@ -8,7 +8,7 @@ langchain-classic
 langchain-huggingface
 langchain-chroma
 langchain-groq
-
+python-dotenv
 chromadb
 sentence-transformers
 pypdf
